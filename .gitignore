@@ -1,0 +1,16 @@
+*.pyc
+/models/
+/testset/
+/learningset/
+.idea/workspace.xml
+/checkpoint.pth
+/img.bin
+*.xml
+*.iml
+/model13.1.pth
+/learning_copy.py
+seed150000.py
+seed1rev.py
+Real_route.py
+real_route_point.py
+trackset
