@@ -7,7 +7,7 @@ import src.Environment as env
 from src.KI_Helper import KI_Helper as KIH
 import src.Feedback as Fb
 
-def my_solution(distance):
+def my_solution(state):
     power_l = 0.6
     power_r = 0.6
     return power_l, power_r
@@ -22,17 +22,16 @@ def run(track_seed, reward_type, test_tracks_nb):
     print("Starting simulation...")
     for i in range(test_tracks_nb):
         trackID = track_seed+i*1000
-        env_obj.next_track(trackID)
+        state = env_obj.next_track(trackID)
         results = SortedDict()
         
         start = time.time()
         while True:
             env_obj.limit()
-            distance = env_obj.track_obj.compute_sensor_distance(env_obj.cars[0])
 
             ##### insert your solution function here ######
 
-            power_l, power_r = my_solution(distance)
+            power_l, power_r = my_solution(state)
 
             ###############################################
 
