@@ -8,6 +8,7 @@ import src.FrameLimiter as FrameLimiter
 import src.Track as Track
 import src.Car as Car
 import src.Feedback as Feedback
+import src.Parameters as params
 
 class Environment():
 
@@ -24,7 +25,7 @@ class Environment():
                    use 0 or False for no visualization and quicker simulation
         width: Track width in m; if no parameter is given the with will be random
     '''
-    def __init__(self, visualize=True, realtime=True, width=0, reward_type = Feedback.Reward_type.ACHIEVED_DIST, nb_states = 1, states_delay=1, nb_cars = 1, track_settings=None):
+    def __init__(self, visualize=True, realtime=True, width=0, reward_type = Feedback.Reward_type.ACHIEVED_DIST, nb_states = 1, states_delay=1, nb_cars = 1, track_settings=params.Track_properties()):
         self.max_nb_tracks = 1000000000
         self.nb_states = nb_states
 
@@ -97,10 +98,7 @@ class Environment():
         '''
 
         with self.lock:
-            if track_ID == 0: # loads institut track with track_ID = 0
-                self.track_obj.load_institut_track()
-            else:
-                self.track_obj.next_track(track_ID, width)
+            self.track_obj.next_track(track_ID, width)
 
             if self.visualize:
                 self.set_bg = True

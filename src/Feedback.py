@@ -28,6 +28,7 @@ class Feedback:
         self.abort_distance = 0.3 # 5cm off track: abortion
         self.abort_no_progress = 5000 # steps until abortion due to no progess; highest steps needed during testing with track_pts_steps=10: 1700
         self.abort_rotating = 3*(2*np.pi) # abortion after 3 full rotations
+        self.abort_time = 0 # its calculated before the first use in is_stuck
 
     def state_update(self, env, car):
         self.done = False
@@ -176,7 +177,14 @@ class Feedback:
         if abs(self.dtheta) > self.abort_rotating:
             #print('rotating on track')
             return True
-        
+
+        # too slow (t>track_dist/(v_max*0.25))
+        if car.pos.steps <= 1:
+            self.abort_time = helper.total_distance(env.track_obj.track_x, env.track_obj.track_y)/(car.max_v*0.25)
+        if car.pos.steps*env.car_time_step > self.abort_time:
+            #print('too slow')
+            return True
+
         return False
 
 class Reward_type(Enum):

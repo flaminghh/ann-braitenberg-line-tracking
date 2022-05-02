@@ -14,7 +14,7 @@ class KI_Helper:
       pass
 
     @staticmethod
-    def drive_parallel(nns, trackIDs, reward_type, nb_states, states_delay, track_settings, visualize, realtime, file, old_trackIDs): # returns [trackID, reward, steps, done, v_mean]
+    def drive_parallel(nns, trackIDs, reward_type, nb_states, states_delay, track_settings, visualize, realtime, file, old_trackIDs): # returns [trackID, nnID, reward, steps, done, v_mean]  order: track0 with nn0, track0 with nn1, ... track1 with nn0...
         parameters = []
         
         for trackID in trackIDs:

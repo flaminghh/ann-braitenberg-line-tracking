@@ -9,6 +9,7 @@ import time
 
 import src.Helper as helper
 import src.Car as Car
+import src.Parameters as params
 
 """
 zone definition
@@ -32,34 +33,24 @@ class Track():
     Manages the track. 
     The information of a track layout is stored as a pickle and a png in the folder /trackset.
     '''
-    def __init__(self, track_settings=None):
+    def __init__(self, track_settings=params.Track_properties()):
         self.seed = 0
         self.rng = 0
         
         # configuration:
-        self.min_track_width = 0.01 # in m
-        self.max_track_width = 0.15 # in m
+        self.min_track_width = track_settings.min_track_width # in m
+        self.max_track_width = track_settings.max_track_width # in m
         self.ref_area_size = (2, 2) # referential area_size to calculate an appropriate number of track points
-        self.ref_num_track_points = 15 # referential number of track points
-        self.var_track_points = 5 # variance of the possible track points
+        self.ref_num_track_points = track_settings.ref_num_track_points # referential number of track points
+        self.var_track_points = track_settings.var_track_points # variance of the possible track points
         self.min_number_track_points = 10 # minimum number of track points
-        self.min_area_width = 1 # in m
-        self.max_area_width = 3 # in m
-        self.min_area_height = 1 # in m
-        self.max_area_height = 3 # in m
+        self.min_area_width = track_settings.min_area_width # in m
+        self.max_area_width = track_settings.max_area_width # in m
+        self.min_area_height = track_settings.min_area_height # in m
+        self.max_area_height = track_settings.max_area_height # in m
         self.n_bspline = 1000
         self.intersect_steps = 10
-
-        if isinstance(track_settings, tuple):
-            self.min_track_width = track_settings[0]
-            self.max_track_width = track_settings[1]
-            self.ref_num_track_points = track_settings[2]
-            self.var_track_points = track_settings[3]
-            self.min_area_width = track_settings[4]
-            self.max_area_width = track_settings[5]
-            self.min_area_height = track_settings[4]
-            self.max_area_height = track_settings[5]
-        
+                
         self.steps_per_meter = 7600 # finishes 1m in 7600 steps
 
         """
@@ -140,6 +131,10 @@ class Track():
         """
         Sets a new track, similar to the constructors routine.
         """
+        if track_ID == 0: # loads institut track with track_ID = 0
+            self.load_institut_track()
+            return
+        
         self.seed = track_ID
         self.rng = np.random.RandomState(self.seed)
 
