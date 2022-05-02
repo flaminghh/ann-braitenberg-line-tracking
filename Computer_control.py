@@ -6,10 +6,10 @@ from sortedcontainers import SortedDict
 import src.Environment as env
 from src.KI_Helper import KI_Helper as KIH
 import src.Feedback as Fb
+from src.SimpleNN import SimpleNN as NN
 
-def my_solution(state):
-    power_l = 0.6
-    power_r = 0.6
+def my_solution(state, nn):
+    power_l, power_r = nn(state)
     return power_l, power_r
 
 
@@ -18,6 +18,8 @@ def run(track_seed, reward_type, test_tracks_nb):
     env_obj = env.Environment(visualize=True, realtime=True, reward_type=reward_type)
     velocities = []
     ret = []
+    
+    nn = NN.load("models/manual.pth")
     
     print("Starting simulation...")
     for i in range(test_tracks_nb):
@@ -31,7 +33,7 @@ def run(track_seed, reward_type, test_tracks_nb):
 
             ##### insert your solution function here ######
 
-            power_l, power_r = my_solution(state)
+            power_l, power_r = my_solution(state, nn)
 
             ###############################################
 
