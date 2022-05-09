@@ -60,7 +60,7 @@ class Feedback:
         # self.sensor_init
         # env.car_time_step
         
-        # self.reward += ... # TODO
+        self.reward += 1 # TODO
 
         return self.get_states(env), self.done
 
@@ -71,10 +71,10 @@ class Feedback:
         # single reward
         # reward = ...
         
-        reward = 1.0 # TODO
+        reward = self.reward # TODO
 
         self.determine_max_reward(env)
-        return reward / self.max_reward
+        return self.max_reward / reward
 
 
     def determine_max_reward(self, env):
@@ -82,7 +82,7 @@ class Feedback:
         track_dist = helper.total_distance(env.track_obj.track_x, env.track_obj.track_y)
         absolute_min_steps = int((track_dist / env.cars[0].max_v) / env.car_time_step + 1)
         
-        self.max_reward = 1.0 # TODO
+        self.max_reward = absolute_min_steps # TODO
 
 
     def reset(self, env, car, start_position):

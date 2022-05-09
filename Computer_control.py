@@ -15,7 +15,7 @@ def my_solution(state, nn):
 
 def run(track_seed, reward_type, test_tracks_nb):
        
-    env_obj = env.Environment(visualize=True, realtime=True, reward_type=reward_type)
+    env_obj = env.Environment(visualize=True, realtime=False, reward_type=reward_type)
     velocities = []
     ret = []
     
