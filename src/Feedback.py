@@ -60,29 +60,69 @@ class Feedback:
         # self.sensor_init
         # env.car_time_step
         
-        self.reward += 1 # TODO
+        if (self.sum_states(env) == 0 or 
+           (abs(car.u_l) < self.motor_threshold and abs(car.u_r) < self.motor_threshold) or 
+           (abs(car.pos.x - car.pos.x_old) == 0 and abs(car.pos.y - car.pos.y_old) == 0)):
+            self.reward += self.negative_reward
+        else:
+            if self.reward_type == Reward_type.DISTANCE:
+                reward = self.calc_rew_DISTANCE(env, car, abs(env.track_obj.compute_sensor_distance(car)), car.pos.v_now)
+            elif self.reward_type == Reward_type.SENSOR:
+                reward = self.calc_rew_SENSOR(sum(self.get_states(env)), car.u_l, car.u_r)
+
+            self.reward += reward
 
         return self.get_states(env), self.done
 
     def get_reward(self, env, car, done):
-        # accumulated reward:
-        # reward = self.reward / env.car_time_step
-        
-        # single reward
-        # reward = ...
-        
-        reward = self.reward # TODO
+        # Only in the end determined reward types
+        if self.reward_type == Reward_type.ACHIEVED_DIST:
+            (x,y),index = car.get_closest_point_sensor(env.track_obj, complete_check = True)
+            dist = helper.total_distance(env.track_obj.track_x[:index], env.track_obj.track_y[:index])
+
+            self.reward = self.calc_rew_ACHIEVED_DIST(env, dist, car.pos.steps)
+        else:
+            self.reward = self.reward / car.pos.steps
 
         self.determine_max_reward(env)
-        return self.max_reward / reward
+        return self.reward / self.max_reward
 
+    def calc_rew_DISTANCE(self, env, car, distance, v):
+        # Distance to the center of track reward
+        dist_fact = 10
+        if distance <= env.track_obj.track_width/2:
+            reward = dist_fact
+        else: 
+            reward = max((1 - ((distance - env.track_obj.track_width / 2) / (car.width/2)) ** 2), 0) * dist_fact
+        # Velocity reward
+        reward += 1 - ((v / car.max_v) - 1) ** 2
+        return reward
+
+    def calc_rew_SENSOR(self, sum_states, power_l, power_r):
+        # Sensor reward
+        reward = max(1 - (sum_states/self.sensor_init - 1) ** 2, 0) * 20
+        # power reward
+        if power_l > 0 and power_r > 0:
+            reward += 2 * max(1 - (abs(power_l) + abs(power_r) - 2) ** 2, 0)
+        else:
+            reward += max(1 - (abs(power_l) + abs(power_r) - 2) ** 2, 0)
+        return reward
+
+    def calc_rew_ACHIEVED_DIST(self, env, distance, steps):
+        reward = distance * 50 - steps * env.car_time_step
+        return reward
 
     def determine_max_reward(self, env):
         # Idealised: Car drives always with v_max --> Acceleration in the beginning and breaking during turns neglected 
         track_dist = helper.total_distance(env.track_obj.track_x, env.track_obj.track_y)
         absolute_min_steps = int((track_dist / env.cars[0].max_v) / env.car_time_step + 1)
-        
-        self.max_reward = absolute_min_steps # TODO
+
+        if self.reward_type == Reward_type.DISTANCE:
+            self.max_reward = self.calc_rew_DISTANCE(env, env.cars[0], distance=0, v=env.cars[0].max_v)
+        elif self.reward_type == Reward_type.SENSOR:
+            self.max_reward = self.calc_rew_SENSOR(sum_states=self.sensor_init, power_l=1, power_r=1)
+        elif self.reward_type == Reward_type.ACHIEVED_DIST:
+            self.max_reward = self.calc_rew_ACHIEVED_DIST(env, distance=track_dist, steps=absolute_min_steps)
 
 
     def reset(self, env, car, start_position):
