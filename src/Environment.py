@@ -12,8 +12,8 @@ import src.Parameters as params
 
 class Environment():
 
-    car_time_step = 103.0/100000.0 # 1.03ms; 970 Hz
-    simulation_freq = 1.0/car_time_step
+    simulation_freq = 100.0 # Hz
+    car_time_step = 1.0 / simulation_freq
     
     '''
     Summarizes the simulated environment of track and car.
