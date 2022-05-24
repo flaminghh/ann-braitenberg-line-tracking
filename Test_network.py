@@ -71,7 +71,7 @@ if __name__ == "__main__":
         reward_type=Fb.Reward_type.ACHIEVED_DIST,
         states_delay=1,
         track_settings=track_settings,
-        test_tracks_nb = 3,
+        test_tracks_nb = 5,
         visualize = True,
         realtime = False,
         parallel = False)        
