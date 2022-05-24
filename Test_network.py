@@ -67,7 +67,7 @@ if __name__ == "__main__":
     track_settings = params.Track_properties() # min track width, max track width, ref num track points, var track points, min area, max area
 
     run(sys.argv[1], 
-        track_seed = 3, 
+        track_seed = 8, 
         reward_type=Fb.Reward_type.ACHIEVED_DIST,
         states_delay=1,
         track_settings=track_settings,
