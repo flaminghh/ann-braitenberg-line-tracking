@@ -1,0 +1,6 @@
+11:44:02 **** Clean-only build of configuration Nios II for project LINE_FOLLOWER_bsp ****
+make clean 
+[BSP clean complete]
+
+11:44:03 Build Finished (took 937ms)
+

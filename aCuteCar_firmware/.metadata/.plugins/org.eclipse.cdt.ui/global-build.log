@@ -1,0 +1,3 @@
+11:44:07 **** Clean-only build of configuration Nios II for project LINE_FOLLOWER ****
+make clean 
+[LINE_FOLLOWER clean complete]

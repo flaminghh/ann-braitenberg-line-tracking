@@ -1,0 +1,6 @@
+11:44:07 **** Clean-only build of configuration Nios II for project LINE_FOLLOWER ****
+make clean 
+[LINE_FOLLOWER clean complete]
+
+11:44:07 Build Finished (took 312ms)
+
