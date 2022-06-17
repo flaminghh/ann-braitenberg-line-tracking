@@ -116,6 +116,43 @@ class SimpleNN(nn.Module):
     ret.setWeights(data[4:])
     return ret
     
+  def printCArray(self):
+    layer_id = 0
+    print("// NN")
+    for layer in self.net:
+      if isinstance(layer, torch.nn.modules.linear.Linear):
+        weights = layer.weight.data.tolist()
+        biases = layer.bias.data.tolist()
+        for i,w in enumerate(weights):
+          var_name = "weights_layer_"+str(layer_id)+"_neuron_"+str(i)
+          print("float    "+var_name+"["+str(len(w)+1)+"] = { ", end='')
+          for j,weight in enumerate(w):
+            if j != len(w)-1:
+              separator = ", "
+            else:
+              separator = ",   "+str(biases[i])+"f };\n"
+            print(str(weight)+"f"+separator, end='')
+            
+        print("float*   weights_layer_"+str(layer_id)+"["+str(len(weights))+"]          = { ", end='')
+        for i,w in enumerate(weights):
+          var_name = "weights_layer_"+str(layer_id)+"_neuron_"+str(i)
+          if i != len(weights)-1:
+            separator = ", "
+          else:
+            separator = " };\n"
+          print(var_name+separator, end='')
+          
+        layer_id += 1
+        
+    print("float**  weights_tmp["+str(self.n_layers)+"]              = { ", end='')
+    for i in range(self.n_layers):
+      if i != self.n_layers-1:
+        separator = ", "
+      else:
+        separator = " };\n"
+      print("weights_layer_"+str(i)+separator, end='')
+    print("float*** weights                     = weights_tmp;")
+    
 if __name__ == "__main__":
   print("SimpleNN.py is not executable.")
   print("This file contains the class SimpleNN which handles forward pass, save and load simple NNs") 
