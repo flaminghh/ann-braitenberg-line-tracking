@@ -117,41 +117,44 @@ class SimpleNN(nn.Module):
     return ret
     
   def printCArray(self):
+    ret = ""
+    
     layer_id = 0
-    print("// NN")
+    ret += "// NN\n"
     for layer in self.net:
       if isinstance(layer, torch.nn.modules.linear.Linear):
         weights = layer.weight.data.tolist()
         biases = layer.bias.data.tolist()
         for i,w in enumerate(weights):
           var_name = "weights_layer_"+str(layer_id)+"_neuron_"+str(i)
-          print("float    "+var_name+"["+str(len(w)+1)+"] = { ", end='')
+          ret += "float    "+var_name+"["+str(len(w)+1)+"] = { "
           for j,weight in enumerate(w):
             if j != len(w)-1:
               separator = ", "
             else:
               separator = ",   "+str(biases[i])+"f };\n"
-            print(str(weight)+"f"+separator, end='')
+            ret += str(weight)+"f"+separator
             
-        print("float*   weights_layer_"+str(layer_id)+"["+str(len(weights))+"]          = { ", end='')
+        ret += "float*   weights_layer_"+str(layer_id)+"["+str(len(weights))+"]          = { "
         for i,w in enumerate(weights):
           var_name = "weights_layer_"+str(layer_id)+"_neuron_"+str(i)
           if i != len(weights)-1:
             separator = ", "
           else:
             separator = " };\n"
-          print(var_name+separator, end='')
+          ret += var_name+separator
           
         layer_id += 1
         
-    print("float**  weights_tmp["+str(self.n_layers)+"]              = { ", end='')
+    ret += "float**  weights_tmp["+str(self.n_layers)+"]              = { "
     for i in range(self.n_layers):
       if i != self.n_layers-1:
         separator = ", "
       else:
         separator = " };\n"
-      print("weights_layer_"+str(i)+separator, end='')
-    print("float*** weights                     = weights_tmp;")
+      ret += "weights_layer_"+str(i)+separator
+    ret += "float*** weights                     = weights_tmp;"
+    return ret
     
 if __name__ == "__main__":
   print("SimpleNN.py is not executable.")
