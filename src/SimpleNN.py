@@ -121,6 +121,11 @@ class SimpleNN(nn.Module):
     
     layer_id = 0
     ret += "// NN\n"
+    ret += "unsigned int n_layer = "+str(self.n_layers)+";\n"
+    ret += "unsigned int input_size = "+str(self.input_size)+";\n"
+    ret += "unsigned int output_size = "+str(self.output_size)+";\n"
+    ret += "unsigned int hidden_size = "+str(self.hidden_size)+";\n"
+    ret += "\n"
     for layer in self.net:
       if isinstance(layer, torch.nn.modules.linear.Linear):
         weights = layer.weight.data.tolist()
