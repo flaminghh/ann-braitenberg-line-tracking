@@ -1,3 +1,3 @@
 sudo apt install python3.9 python3-pip
 pip3 install torch pygame numpy matplotlib scipy sklearn networkx sortedcontainers
-git clone git@git.rwth-aachen.de:kekau/institutsprojekt_ids.git
+git@git.rwth-aachen.de:ids/education/institutsproject_ids_24.git
