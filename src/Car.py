@@ -37,8 +37,8 @@ class Car:
         self.sensor_distance = 0.0095 # distance between two sensors  -----------const
         self.focus = 0.036  # distance between mass center position and wheel axle center in m  -----------const
 
-        self.mass_c = 0.387 #Kg  # mass of car corpus (without wheels)  -----------const /car mass was 387
-        self.mass_w = 0.015 #Kg  # mass of one wheel  -----------  /const car mass was 15
+        self.mass_c = 0.387 #Kg  # mass of car corpus (without wheels)  -----------const
+        self.mass_w = 0.015 #Kg  # mass of one wheel  -----------const
         self.mass = self.mass_c + self.mass_w * 2  # total mass  -----------const
         self.inertia_c = self.mass * ((self.length) ** 2 + (
                     self.width) ** 2) / 12  # moment of inertia of the vehicle corpus with respect to 
