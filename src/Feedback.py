@@ -45,20 +45,17 @@ class Feedback:
             self.done = True
         self.steps = self.steps + 1
 
-        # Countinuously determined reward types
-        # Examples:
-        #if self.reward_type == ...
-        #if self.sum_states(env) == 0 ...
-        #if self.get_states(env)[0] == ...
-        #if (abs(car.u_l) < self.motor_threshold ...
-        #if (abs(car.pos.x - car.pos.x_old) == 0 ...
-        #if (env.track_obj.track_width ...
-        #if (car.width)
+        ######## Continuously determined reward types: ########
+        # if self.reward_type == ...
+        ######## Parameters or variables you can use:  ########
+        # For DISTANCE:
         # env.track_obj.compute_sensor_distance(car)
-        # car.pos.v_now / car.max_v
-        # car.pos.steps
+        # env.track_obj.track_width
+        # car.width
+        # For SENSOR:
+        # self.sum_states(env)
         # self.sensor_init
-        # env.car_time_step
+        
         
         self.reward += 1 # TODO
 
