@@ -8,8 +8,17 @@ from src.KI_Helper import KI_Helper as KIH
 import src.Feedback as Fb
 
 def my_solution(distance):
-    power_l = 0.6
-    power_r = 0.6
+    print(distance)
+    if distance > 0:
+        power_l = 0.6 + 3*distance
+        power_r = 0.6 
+        print("power l " + str(power_l))
+        print("power r " + str(power_r))
+    if distance < 0:
+        power_r = 0.6 - 3*distance
+        power_l = 0.6 
+        print("power l " + str(power_l))
+        print("power r " + str(power_r))
     return power_l, power_r
 
 
