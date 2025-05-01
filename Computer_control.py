@@ -9,18 +9,19 @@ import src.Feedback as Fb
 
 def my_solution(distance):
     print(distance)
+    power_l = 0.6
+    power_r = 0.6
     if distance > 0:
-        power_l = 0.6 + 3*distance
-        power_r = 0.6 
+        power_r+=0.2
+        power_l-=0.2
         print("power l " + str(power_l))
         print("power r " + str(power_r))
     if distance < 0:
-        power_r = 0.6 - 3*distance
-        power_l = 0.6 
+        power_l +=0.2
+        power_r -=0.2
         print("power l " + str(power_l))
         print("power r " + str(power_r))
     return power_l, power_r
-
 
 def run(track_seed, reward_type, test_tracks_nb):
        
