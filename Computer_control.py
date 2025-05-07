@@ -10,6 +10,9 @@ import src.Feedback as Fb
 def my_solution(distance):
     power_l = 0.6
     power_r = 0.6
+
+    ##### insert your solution here ######
+    
     return power_l, power_r
 
 
@@ -30,11 +33,11 @@ def run(track_seed, reward_type, test_tracks_nb):
             env_obj.limit()
             distance = env_obj.track_obj.compute_sensor_distance(env_obj.cars[0])
 
-            ##### insert your solution function here ######
+            ##### call of my_solution function ######
 
             power_l, power_r = my_solution(distance)
 
-            ###############################################
+            #########################################
 
             state, done = env_obj.step((power_l, power_r), env_obj.cars[0])
 
