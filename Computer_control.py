@@ -7,11 +7,48 @@ import src.Environment as env
 from src.KI_Helper import KI_Helper as KIH
 import src.Feedback as Fb
 
+
+integral = 0
+
+def my_pid(distance):
+        Kp = 1 
+        Ki = 0.5
+        Kd = 0 # the most important
+        dt = 0.001  # 1ms
+        previous_error = 0
+        error = distance
+        global integral
+
+        proportional_term = Kp * error
+
+        integral = integral + (error * dt)
+        integral_term = Ki * integral
+
+        derivative_term = Kd * (error - previous_error) / dt
+
+        adjusted_output = proportional_term + integral_term + derivative_term
+
+        previous_error = error
+        print(adjusted_output)
+
+        return adjusted_output
+
 def my_solution(distance):
     power_l = 0.6
     power_r = 0.6
 
     ##### insert your solution here ######
+
+
+    
+    adjusted_output = my_pid(distance)
+
+    if distance > 0.08:
+        power_l = -0.9 - adjusted_output
+        power_r = 0.9 + adjusted_output
+    if distance < -0.08:
+        power_l = 0.9 + adjusted_output
+        power_r = -0.9 - adjusted_output
     
     return power_l, power_r
 
