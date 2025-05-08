@@ -1,0 +1,17 @@
+Manual control :
+- Record lap time!
+
+#### Track results ####
+Track completed in 22.9 s (14974 steps)
+Average velocity: 0.201 m/s
+Reward: 1
+
+
+- What is the lap time with a thousand times the mass of the vehicle?
+The lap time will be longer.  
+
+- What is the lap time with a thousand times the mass of the wheels?
+The lap time will be longer.
+
+- What other parameters can be changed?
+Rotation angles.
