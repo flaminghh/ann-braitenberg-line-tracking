@@ -38,9 +38,9 @@ def my_solution(state):
 
     ##### insert your solution here ######
 
-    sum_state = sum(state)
+    distance = 7 - sum(state)
     print(state)
-    adjusted_output = my_pid(sum_state)
+    adjusted_output = my_pid(distance)
 
     if state[6] == 0: # 
         power_l = -0.9 - adjusted_output
