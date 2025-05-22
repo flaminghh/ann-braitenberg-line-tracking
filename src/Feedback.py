@@ -30,9 +30,18 @@ class Feedback:
         self.abort_rotating = 3*(2*np.pi) # abortion after 3 full rotations
         self.abort_time = 0 # its calculated before the first use in is_stuck
 
+    def calc_rew_DISTANCE(self, env, car, distance, v):
+    # Distance to the center of track reward
+        if distance <= env.track_obj.track_width/2:
+            reward = 10
+        # Velocity reward
+        reward += 1 - ((v / car.max_v) - 1) ** 2
+        return reward
+    
     def state_update(self, env, car):
         self.done = False
         reward = 0
+        current_reward_this_step = 0
 
         self.set_new_states(env, car)
 
@@ -47,20 +56,45 @@ class Feedback:
 
         # Countinuously determined reward types
         # Examples:
-        #if self.reward_type == ...
-        #if self.sum_states(env) == 0 ...
-        #if self.get_states(env)[0] == ...
-        #if (abs(car.u_l) < self.motor_threshold ...
-        #if (abs(car.pos.x - car.pos.x_old) == 0 ...
-        #if (env.track_obj.track_width ...
-        #if (car.width)
-        # env.track_obj.compute_sensor_distance(car)
-        # car.pos.v_now / car.max_v
-        # car.pos.steps
-        # self.sensor_init
-        # env.car_time_step
-        
-        # self.reward += ... # TODO
+        if self.reward_type == Reward_type.DISTANCE:
+            current_reward_this_step = self.calc_rew_DISTANCE(env, car, abs(env.track_obj.compute_sensor_distance(car)), car.pos.v_now)
+
+        if self.reward_type == Reward_type.SENSOR:
+            if self.sum_states(env) == 0:
+            # This condition means all sensors are off the track. we apply  a penalty which is negative here.
+                if self.steps > 10:  # Example: Apply penalty after 10 steps
+                    current_reward_this_step -= 20
+    
+            if self.get_states(env)[0] == 0: # zero means off track. penalty applied.
+                current_reward_this_step -= 0.5  # Apply a penalty
+
+        # if self.reward_type == Reward_type.ACHIEVED_DIST:
+        #     if (abs(car.pos.x - car.pos.x_old)) == 0: # if the car is moving or not
+        #         current_reward_this_step -= 1
+
+
+
+        # if (abs(car.u_l)) < self.motor_threshold  ## If the car is also not moving much (e.g., speed is very low)
+        #         if car.pos.v_now < 0.01 * car.max_v:  # Check if speed is less than 1% of max speed
+        #             current_reward_this_step -= 0.2 
+
+
+
+        # if (env.track_obj.track_width > 0 ) : # holds the width of the current track in meters (doesn't matter...)
+        #     current_reward_this_step += 1
+            
+        # if (car.width): 
+        #     env.track_obj.compute_sensor_distance(car)
+            
+        #     car.pos.v_now / car.max_v
+
+        #     car.pos.steps
+
+        #     self.sensor_init
+
+        #     env.car_time_step
+            
+        self.reward +=  current_reward_this_step # TODO
 
         return self.get_states(env), self.done
 
