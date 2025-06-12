@@ -330,11 +330,11 @@ def printUsage():
     print("  --visualize=True/False    enable/disable car on track visualization")
 
 if __name__ == "__main__":
-    network_size = 2
-    layer_size = 32
+    network_size = 3 # am anfang2
+    layer_size = 64
     nb_states = 1
     states_delay = 50
-    pop_size = 50
+    pop_size = 100 # used to be 50
     elite_size = 0.1
     iternumb = 50
     batch_size = 10
