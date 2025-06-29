@@ -330,14 +330,14 @@ def printUsage():
     print("  --visualize=True/False    enable/disable car on track visualization")
 
 if __name__ == "__main__":
-    network_size = 2
-    layer_size = 32
+    network_size = 4 # 2
+    layer_size = 256 #32 shoud be increased.
     nb_states = 1
     states_delay = 50
-    pop_size = 50
-    elite_size = 0.1
+    pop_size = 5 # 50 should be reduced
+    elite_size = 0.9 # 0.1 should be increased
     iternumb = 50
-    batch_size = 10
+    batch_size = 20 # 10 increased.
     slowdown = 0.5 # slowdown for sigma between 0(no effect) and 1(no decrease of sigma)
     nKeep = 2 # keep the best n networks in next iteration
     
