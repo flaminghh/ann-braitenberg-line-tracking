@@ -276,12 +276,12 @@ int main()
   usleep(2*1000*1000); // wait 2 second
 
   // NN
-  float n00[] = {0.0f, 0.0f, 0.0f, 0.9f, 0.4f, 0.2f, 0.1f, -0.6f};
-  float n01[] = {0.1f, 0.2f, 0.4f, 0.9f, 0.0f, 0.0f, 0.0f, -0.6f};
-  float* layer0[] = {n00, n01};
+  //float n00[] = {0.0f, 0.0f, 0.0f, 0.9f, 0.4f, 0.2f, 0.1f, -0.6f};
+  //float n01[] = {0.1f, 0.2f, 0.4f, 0.9f, 0.0f, 0.0f, 0.0f, -0.6f};
+  //float* layer0[] = {n00, n01};
 
-  float** weights_tmp[] = {layer0};
-  float*** weights = weights_tmp;
+  //float** weights_tmp[] = {layer0};
+  //float*** weights = weights_tmp;
   //SimpleNN nn(1, 7, 32, 2, weights);
 
   while(1){
