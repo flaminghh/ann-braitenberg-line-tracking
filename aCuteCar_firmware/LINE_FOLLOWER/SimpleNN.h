@@ -59,19 +59,19 @@ public:
         ACT_FCT act_fct,
         float** weights) // weights[i] contains pointer to float array of size N_INPUTS+1 for neuron i
       : N_NEURONS(N_NEURONS){
-   
-   //+++++++++++++++++TODO1++++++++++++++++++++++//
-   //Complete the construtor:
-   //initialize neurons to build the layer
-   //++++++++++++++++++TODO1+++++++++++++++++++++//
+    neurons = new Neuron*[N_NEURONS];
+    output = new float[N_NEURONS];
+    for(unsigned int i = 0; i < N_NEURONS; ++i) {
+      neurons[i] = new Neuron(N_INPUTS, act_fct, weights[i]);
+    }
   }
   
   ~Layer(){
-   
-   //+++++++++++++++++TODO2++++++++++++++++++++++//
-   //Complete the destructor.
-   //+++++++++++++++++TODO2++++++++++++++++++++++//
-  
+    for(unsigned int i = 0; i < N_NEURONS; ++i) {
+      delete neurons[i];
+    }
+    delete[] neurons;
+    delete[] output;
   }
   
   float* operator()(float* inputs){
@@ -98,18 +98,26 @@ public:
            unsigned int N_OUTPUTS,   // neurons in output layer
            float*** weights)      // weights[i] contains pointer to weights matrix for layer i
         : N_LAYERS(N_LAYERS){
-
-   //++++++++++++++++++TODO3+++++++++++++++++++++//
-   //Complete the construtor:
-   //Create and connect layers to build the network
-   //+++++++++++++++++++TODO3++++++++++++++++++++//
-
+    layer = new Layer*[N_LAYERS];
+    for(unsigned int i = 0; i < N_LAYERS; ++i) {
+      if(i == 0) {
+        // First layer: input to hidden
+        layer[i] = new Layer(N_INPUTS, N_NEURONS, ReLU, weights[i]);
+      } else if(i == N_LAYERS - 1) {
+        // Last layer: hidden to output
+        layer[i] = new Layer(N_NEURONS, N_OUTPUTS, HTAN, weights[i]);
+      } else {
+        // Hidden layers
+        layer[i] = new Layer(N_NEURONS, N_NEURONS, ReLU, weights[i]);
+      }
+    }
   }
   
   ~SimpleNN(){
-   //+++++++++++++++++++TODO4+++++++++++++++++++//
-   //Complete the destructor.
-   //+++++++++++++++++++TODO4+++++++++++++++++++//
+    for(unsigned int i = 0; i < N_LAYERS; ++i) {
+      delete layer[i];
+    }
+    delete[] layer;
   }
 
   float* operator()(float* input){
