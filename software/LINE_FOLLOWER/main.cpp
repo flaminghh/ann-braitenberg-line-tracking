@@ -457,7 +457,19 @@ int main()
 		  ///////////////////////////////////
 		  // TODO: PID update
           ///////////////////////////////////
+		  // PID update
+          intergral = intergral + error;
+          derivative = error - last_error;
+          turn = kp * error + ki * intergral + kd * derivative;
+          last_error = error;
 
+          Speed = Speed_Normal;
+          if (fabs(turn) > 30){
+              Speed = Speed_Low;
+          }
+
+          LeftSpeed = Speed + turn;
+          RightSpeed = Speed - turn;
 
 
 		  
