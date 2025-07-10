@@ -1,0 +1,13 @@
+17:31:36 **** Build of configuration Nios II for project LINE_FOLLOWER ****
+make mem_init_generate 
+Info: Building ../LINE_FOLLOWER_bsp/
+C:/altera/15.1/nios2eds/bin/gnu/H-x86_64-mingw32/bin/make --no-print-directory -C ../LINE_FOLLOWER_bsp/
+[BSP build complete]
+Post-processing to create mem_init/nios_system_onchip_memory.hex...
+elf2hex LINE_FOLLOWER.elf 0x01010000 0x0101bf67 --width=32 --little-endian-mem --create-lanes=0 mem_init/nios_system_onchip_memory.hex
+Post-processing to create mem_init/hdl_sim/nios_system_onchip_memory.dat...
+elf2dat --infile=LINE_FOLLOWER.elf --outfile=mem_init/hdl_sim/nios_system_onchip_memory.dat \
+		--base=0x01010000 --end=0x0101bf67 --width=32 \
+		--little-endian-mem --create-lanes=0 
+Post-processing to create mem_init/hdl_sim/nios_system_onchip_memory.sym...
+nios2-elf-nm -n LINE_FOLLOWER.elf > mem_init/hdl_sim/nios_system_onchip_memory.sym
